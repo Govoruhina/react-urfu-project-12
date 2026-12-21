@@ -22,6 +22,14 @@ git clone https://github.com/Govoruhina/react-urfu-project-12.git
 cd react-urfu-project-12
 ```
 
+## Запуск
+
+```bash
+make build
+make start
+```
+
+
 ## Использование
 
 <!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
