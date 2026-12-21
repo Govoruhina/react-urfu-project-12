@@ -1,12 +1,14 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import {
   Alert,
+  Anchor,
   Button,
   Center,
   Paper,
   PasswordInput,
   Stack,
+  Text,
   TextInput,
   Title,
 } from '@mantine/core'
@@ -52,7 +54,7 @@ const LoginPage = () => {
 
       const data = await response.json()
 
-      login(data.token, data.username)
+      login(data.token, data.username ?? values.username)
       navigate('/', { replace: true })
     } catch {
       setError('Ошибка соединения с сервером')
@@ -62,7 +64,7 @@ const LoginPage = () => {
   }
 
   return (
-    <Center mih="100vh" p="md">
+    <Center flex={1} p="md">
       <Paper
         withBorder
         shadow="md"
@@ -81,7 +83,9 @@ const LoginPage = () => {
               label="Ваш ник"
               placeholder="Введите имя пользователя"
               autoComplete="username"
+              autoFocus
               required
+              disabled={loading}
               {...form.getInputProps('username')}
             />
 
@@ -90,6 +94,7 @@ const LoginPage = () => {
               placeholder="Введите пароль"
               autoComplete="current-password"
               required
+              disabled={loading}
               {...form.getInputProps('password')}
             />
 
@@ -106,6 +111,13 @@ const LoginPage = () => {
             >
               Войти
             </Button>
+
+            <Text size="sm" ta="center">
+              Нет аккаунта?{' '}
+              <Anchor component={Link} to="/signup">
+                Регистрация
+              </Anchor>
+            </Text>
           </Stack>
         </form>
       </Paper>

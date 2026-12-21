@@ -81,7 +81,11 @@ const ChatPage = () => {
   const handleSubmit = (event) => {
     event.preventDefault()
 
-    if (!message.trim() || !currentChannel || sendMessage.isPending) {
+    if (
+      !message.trim() ||
+      !currentChannel ||
+      sendMessage.isPending
+    ) {
       return
     }
 
@@ -94,7 +98,7 @@ const ChatPage = () => {
 
   if (channelsQuery.isPending || messagesQuery.isPending) {
     return (
-      <Center mih="100vh">
+      <Center flex={1}>
         <Loader />
       </Center>
     )
@@ -102,7 +106,7 @@ const ChatPage = () => {
 
   if (channelsQuery.isError || messagesQuery.isError) {
     return (
-      <Center mih="100vh">
+      <Center flex={1}>
         <Alert color="red" title="Ошибка загрузки">
           <Stack>
             <Text>Не удалось загрузить данные чата</Text>
@@ -122,11 +126,7 @@ const ChatPage = () => {
   }
 
   return (
-    <Flex direction="column" h="100vh">
-      <Paper withBorder p="md" radius={0}>
-        <Title order={2}>Hexlet Chat</Title>
-      </Paper>
-
+    <Flex direction="column" flex={1} mih={0}>
       <Flex flex={1} mih={0}>
         <Box
           w={240}

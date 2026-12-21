@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 
 const NotFoundPage = () => {
   return (
-    <Center mih="100vh">
+    <Center flex={1}>
       <Stack align="center">
         <Title order={1}>404</Title>
         <Title order={2}>Страница не найдена</Title>

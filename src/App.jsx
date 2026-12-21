@@ -3,29 +3,37 @@ import {
   Routes,
   Route,
 } from 'react-router-dom'
+import { Flex } from '@mantine/core'
 
 import ChatPage from './pages/ChatPage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
+import SignupPage from './pages/SignupPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
+
 import PrivateRoute from './components/PrivateRoute.jsx'
+import Header from './components/Header.jsx'
 
 const App = () => {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route
-          path="/"
-          element={
-            <PrivateRoute>
-              <ChatPage />
-            </PrivateRoute>
-          }
-        />
+      <Flex direction="column" h="100vh">
+        <Header />
 
-        <Route path="/login" element={<LoginPage />} />
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <PrivateRoute>
+                <ChatPage />
+              </PrivateRoute>
+            }
+          />
 
-        <Route path="*" element={<NotFoundPage />} />
-      </Routes>
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/signup" element={<SignupPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </Flex>
     </BrowserRouter>
   )
 }
