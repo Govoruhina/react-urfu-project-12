@@ -50,7 +50,7 @@ const ChannelList = ({ channels, currentChannel }) => {
             >
               <Button
                 variant={
-                  channel.id === currentChannel?.id
+                    channel.id === currentChannel?.id
                     ? 'filled'
                     : 'subtle'
                 }
@@ -58,14 +58,16 @@ const ChannelList = ({ channels, currentChannel }) => {
                 justify="flex-start"
                 flex={1}
                 miw={0}
+                aria-label={t('channels.channelName', {
+                    name: channel.name,
+                })}
                 onClick={() =>
-                  setCurrentChannelId(channel.id)
+                    setCurrentChannelId(channel.id)
                 }
               >
                 <Text truncate size="sm">
-                  {t('channels.channelName', {
-                    name: channel.name,
-                  })}
+                    <span aria-hidden="true"># </span>
+                    {channel.name}
                 </Text>
               </Button>
 
