@@ -1,20 +1,21 @@
-import { create } from 'zustand'
+import { createStore } from 'zustand/vanilla'
 
-const useChatStore = create((set) => ({
-  currentChannelId: null,
-  modal: null,
+const createChatStore = () =>
+  createStore((set) => ({
+    currentChannelId: null,
+    modal: null,
 
-  setCurrentChannelId: (id) => {
-    set({ currentChannelId: id })
-  },
+    setCurrentChannelId: (id) => {
+      set({ currentChannelId: id })
+    },
 
-  openModal: (modal) => {
-    set({ modal })
-  },
+    openModal: (modal) => {
+      set({ modal })
+    },
 
-  closeModal: () => {
-    set({ modal: null })
-  },
-}))
+    closeModal: () => {
+      set({ modal: null })
+    },
+  }))
 
-export default useChatStore
+export default createChatStore

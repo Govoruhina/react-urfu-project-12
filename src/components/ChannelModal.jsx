@@ -15,13 +15,13 @@ import {
   useQueryClient,
 } from '@tanstack/react-query'
 
-import useChatStore from '../stores/chatStore.js'
-import apiRequest from '../api/client.js'
+import {useChatStore, useServices} from '../stores/services.js'
 import cleanText from '../utils/profanity.js'
 
 const ChannelModal = ({ channels, modal }) => {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
+  const { apiRequest, chatStore, notificationsStore } = useServices()
 
   const closeModal = useChatStore(
     (state) => state.closeModal,
@@ -114,7 +114,7 @@ const ChannelModal = ({ channels, modal }) => {
       }
 
       if (isRemove) {
-        const store = useChatStore.getState()
+        const store = chatStore.getState()
 
         if (store.currentChannelId === channel.id) {
           setCurrentChannelId(null)
@@ -125,11 +125,14 @@ const ChannelModal = ({ channels, modal }) => {
         })
       }
 
-      notifications.show({
-        message: t(successMessages[modal.type]),
-        color: 'green',
-        autoClose: 3000,
-      })
+      notifications.show(
+        {
+            message: t(successMessages[modal.type]),
+            color: 'green',
+            autoClose: 3000,
+        },
+        notificationsStore,
+        )
 
       closeModal()
     },

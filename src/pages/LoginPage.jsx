@@ -14,7 +14,7 @@ import {
   Title,
 } from '@mantine/core'
 import { useForm } from '@mantine/form'
-import useAuthStore from '../stores/authStore.js'
+import { useAuthStore } from '../stores/services.js'
 
 const LoginPage = () => {
   const { t } = useTranslation()

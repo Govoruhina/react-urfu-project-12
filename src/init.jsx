@@ -5,6 +5,7 @@ import { MantineProvider } from '@mantine/core'
 import {
   Notifications,
   notifications,
+  createNotificationsStore,
 } from '@mantine/notifications'
 import {
   QueryClient,
@@ -19,10 +20,19 @@ import {
 } from 'react-i18next'
 
 import App from './App.jsx'
-import useChatStore from './stores/chatStore.js'
+import createAuthStore from './stores/authStore.js'
+import createChatStore from './stores/chatStore.js'
+import { ServicesContext } from './stores/services.js'
+import createApiClient from './api/client.js'
+import SocketSubscriptions from './components/SocketSubscriptions.jsx'
 import ru from './locales/ru.js'
 
 const init = async (socket) => {
+  const authStore = createAuthStore()
+  const chatStore = createChatStore()
+  const notificationsStore = createNotificationsStore()
+  const apiRequest = createApiClient(authStore)
+
   const i18n = createInstance()
 
   await i18n.use(initReactI18next).init({
@@ -37,12 +47,15 @@ const init = async (socket) => {
   })
 
   const showError = (key) => {
-    notifications.show({
-      id: key,
-      message: i18n.t(key),
-      color: 'red',
-      autoClose: 5000,
-    })
+    notifications.show(
+      {
+        id: key,
+        message: i18n.t(key),
+        color: 'red',
+        autoClose: 5000,
+      },
+      notificationsStore,
+    )
   }
 
   const queryClient = new QueryClient({
@@ -63,51 +76,31 @@ const init = async (socket) => {
     }),
   })
 
-  const updateChannels = () => {
-    queryClient.invalidateQueries({
-      queryKey: ['channels'],
-    })
+  const services = {
+    authStore,
+    chatStore,
+    apiRequest,
+    notificationsStore,
   }
-
-  const updateMessages = () => {
-    queryClient.invalidateQueries({
-      queryKey: ['messages'],
-    })
-  }
-
-  socket.on('newMessage', updateMessages)
-  socket.on('newChannel', updateChannels)
-  socket.on('renameChannel', updateChannels)
-
-  socket.on('removeChannel', ({ id }) => {
-    const store = useChatStore.getState()
-
-    if (store.currentChannelId === id) {
-      store.setCurrentChannelId(null)
-    }
-
-    updateChannels()
-    updateMessages()
-  })
-
-  socket.on('connect', () => {
-    updateChannels()
-    updateMessages()
-  })
 
   return (
-    <I18nextProvider i18n={i18n}>
-      <QueryClientProvider client={queryClient}>
-        <MantineProvider>
-          <Notifications
-            position="top-right"
-            limit={3}
-          />
+    <ServicesContext.Provider value={services}>
+      <I18nextProvider i18n={i18n}>
+        <QueryClientProvider client={queryClient}>
+          <MantineProvider>
+            <Notifications
+              store={notificationsStore}
+              position="top-right"
+              limit={3}
+            />
 
-          <App socket={socket} />
-        </MantineProvider>
-      </QueryClientProvider>
-    </I18nextProvider>
+            <SocketSubscriptions socket={socket} />
+
+            <App />
+          </MantineProvider>
+        </QueryClientProvider>
+      </I18nextProvider>
+    </ServicesContext.Provider>
   )
 }
 

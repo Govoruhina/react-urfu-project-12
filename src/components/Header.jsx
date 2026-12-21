@@ -3,13 +3,16 @@ import { useTranslation } from 'react-i18next'
 import { Anchor, Button, Group, Paper } from '@mantine/core'
 import { useQueryClient } from '@tanstack/react-query'
 
-import useAuthStore from '../stores/authStore.js'
-import useChatStore from '../stores/chatStore.js'
+import {
+  useAuthStore,
+  useServices,
+} from '../stores/services.js'
 
 const Header = () => {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const queryClient = useQueryClient()
+  const { chatStore } = useServices()
 
   const token = useAuthStore((state) => state.token)
   const logout = useAuthStore((state) => state.logout)
@@ -17,8 +20,8 @@ const Header = () => {
   const handleLogout = async () => {
     logout()
 
-    useChatStore.getState().setCurrentChannelId(null)
-    useChatStore.getState().closeModal()
+    chatStore.getState().setCurrentChannelId(null)
+    chatStore.getState().closeModal()
 
     await queryClient.cancelQueries()
     queryClient.clear()

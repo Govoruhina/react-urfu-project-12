@@ -21,9 +21,7 @@ import {
   useQueryClient,
 } from '@tanstack/react-query'
 
-import useAuthStore from '../stores/authStore.js'
-import useChatStore from '../stores/chatStore.js'
-import apiRequest from '../api/client.js'
+import {useAuthStore, useChatStore, useServices} from '../stores/services.js'
 import cleanText from '../utils/profanity.js'
 
 import ChannelList from '../components/ChannelList.jsx'
@@ -32,6 +30,7 @@ import ChannelModal from '../components/ChannelModal.jsx'
 const ChatPage = () => {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
+  const { apiRequest } = useServices()
 
   const username = useAuthStore((state) => state.username)
 

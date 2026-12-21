@@ -65,7 +65,7 @@ export default {
     },
 
     errors: {
-      network: 'Ошибка соединения с сервером',
+      network: 'Ошибка соединения',
     },
 
     notFound: {
@@ -79,7 +79,7 @@ export default {
       channelCreated: 'Канал создан',
       channelRenamed: 'Канал переименован',
       channelRemoved: 'Канал удалён',
-      loadError: 'Не удалось загрузить данные',
+      loadError: 'Ошибка соединения',
       networkError: 'Ошибка соединения',
       offline: 'Отсутствует подключение к интернету',
       operationError: 'Не удалось выполнить операцию',

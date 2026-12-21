@@ -1,24 +1,25 @@
-import { create } from 'zustand'
+import { createStore } from 'zustand/vanilla'
 import { persist } from 'zustand/middleware'
 
-const useAuthStore = create(
-  persist(
-    (set) => ({
-      token: null,
-      username: null,
+const createAuthStore = () =>
+  createStore(
+    persist(
+      (set) => ({
+        token: null,
+        username: null,
 
-      login: (token, username) => {
-        set({ token, username })
+        login: (token, username) => {
+          set({ token, username })
+        },
+
+        logout: () => {
+          set({ token: null, username: null })
+        },
+      }),
+      {
+        name: 'auth-storage',
       },
+    ),
+  )
 
-      logout: () => {
-        set({ token: null, username: null })
-      },
-    }),
-    {
-      name: 'auth-storage',
-    },
-  ),
-)
-
-export default useAuthStore
+export default createAuthStore

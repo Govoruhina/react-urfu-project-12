@@ -1,24 +1,26 @@
-import useAuthStore from '../stores/authStore.js'
+const createApiClient = (authStore) => {
+  const apiRequest = async (path, options = {}) => {
+    const token = authStore.getState().token
 
-const apiRequest = async (path, options = {}) => {
-  const token = useAuthStore.getState().token
+    const response = await fetch(`/api/v1${path}`, {
+      ...options,
+      headers: {
+        Authorization: `Bearer ${token}`,
+        ...(options.body
+          ? { 'Content-Type': 'application/json' }
+          : {}),
+        ...options.headers,
+      },
+    })
 
-  const response = await fetch(`/api/v1${path}`, {
-    ...options,
-    headers: {
-      Authorization: `Bearer ${token}`,
-      ...(options.body
-        ? { 'Content-Type': 'application/json' }
-        : {}),
-      ...options.headers,
-    },
-  })
+    if (!response.ok) {
+      throw new Error(`HTTP error: ${response.status}`)
+    }
 
-  if (!response.ok) {
-    throw new Error(`HTTP error: ${response.status}`)
+    return response.json()
   }
 
-  return response.json()
+  return apiRequest
 }
 
-export default apiRequest
+export default createApiClient

@@ -15,7 +15,7 @@ import {
 } from '@mantine/core'
 import { useForm, hasLength, matchesField } from '@mantine/form'
 
-import useAuthStore from '../stores/authStore.js'
+import { useAuthStore } from '../stores/services.js'
 
 const SignupPage = () => {
   const { t } = useTranslation()

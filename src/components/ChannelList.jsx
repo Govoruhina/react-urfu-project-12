@@ -10,7 +10,7 @@ import {
 } from '@mantine/core'
 import { useTranslation } from 'react-i18next'
 
-import useChatStore from '../stores/chatStore.js'
+import { useChatStore } from '../stores/services.js'
 
 const ChannelList = ({ channels, currentChannel }) => {
   const { t } = useTranslation()
@@ -32,7 +32,8 @@ const ChannelList = ({ channels, currentChannel }) => {
 
         <ActionIcon
           variant="subtle"
-          aria-label={t('channels.add')}
+          aria-label="+"
+          title={t('channels.add')}
           onClick={() => openModal({ type: 'add' })}
         >
           +
