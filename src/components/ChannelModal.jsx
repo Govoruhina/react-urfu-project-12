@@ -17,6 +17,7 @@ import {
 
 import useChatStore from '../stores/chatStore.js'
 import apiRequest from '../api/client.js'
+import cleanText from '../utils/profanity.js'
 
 const ChannelModal = ({ channels, modal }) => {
   const { t } = useTranslation()
@@ -54,7 +55,7 @@ const ChannelModal = ({ channels, modal }) => {
 
     validate: {
       name: (value) => {
-        const name = value.trim()
+        const name = cleanText(value.trim())
 
         const lengthError = hasLength(
           { min: 3, max: 20 },
@@ -84,7 +85,7 @@ const ChannelModal = ({ channels, modal }) => {
         return apiRequest('/channels', {
           method: 'POST',
           body: JSON.stringify({
-            name: values.name.trim(),
+            name: cleanText(values.name.trim()),
           }),
         })
       }
@@ -93,7 +94,7 @@ const ChannelModal = ({ channels, modal }) => {
         return apiRequest(`/channels/${channel.id}`, {
           method: 'PATCH',
           body: JSON.stringify({
-            name: values.name.trim(),
+            name: cleanText(values.name.trim()),
           }),
         })
       }

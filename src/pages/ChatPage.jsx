@@ -24,6 +24,7 @@ import {
 import useAuthStore from '../stores/authStore.js'
 import useChatStore from '../stores/chatStore.js'
 import apiRequest from '../api/client.js'
+import cleanText from '../utils/profanity.js'
 
 import ChannelList from '../components/ChannelList.jsx'
 import ChannelModal from '../components/ChannelModal.jsx'
@@ -92,7 +93,7 @@ const ChatPage = () => {
     }
 
     sendMessage.mutate({
-      body: message.trim(),
+      body: cleanText(message.trim()),
       channelId: currentChannel.id,
       username,
     })
@@ -169,7 +170,7 @@ const ChatPage = () => {
                   <Text span fw={700}>
                     {item.username}:
                   </Text>{' '}
-                  {item.body}
+                  {cleanText(item.body)}
                 </Text>
               ))}
             </Stack>
