@@ -8,10 +8,13 @@ import {
   Text,
   Title,
 } from '@mantine/core'
+import { useTranslation } from 'react-i18next'
 
 import useChatStore from '../stores/chatStore.js'
 
 const ChannelList = ({ channels, currentChannel }) => {
+  const { t } = useTranslation()
+
   const setCurrentChannelId = useChatStore(
     (state) => state.setCurrentChannelId,
   )
@@ -23,11 +26,13 @@ const ChannelList = ({ channels, currentChannel }) => {
   return (
     <Stack h="100%" gap="md">
       <Group justify="space-between">
-        <Title order={4}>Каналы</Title>
+        <Title order={4}>
+          {t('channels.title')}
+        </Title>
 
         <ActionIcon
           variant="subtle"
-          aria-label="Добавить канал"
+          aria-label={t('channels.add')}
           onClick={() => openModal({ type: 'add' })}
         >
           +
@@ -57,7 +62,9 @@ const ChannelList = ({ channels, currentChannel }) => {
                 }
               >
                 <Text truncate size="sm">
-                  # {channel.name}
+                  {t('channels.channelName', {
+                    name: channel.name,
+                  })}
                 </Text>
               </Button>
 
@@ -67,7 +74,7 @@ const ChannelList = ({ channels, currentChannel }) => {
                     <ActionIcon
                       variant="subtle"
                       color="gray"
-                      aria-label="Управление каналом"
+                      aria-label={t('channels.manage')}
                     >
                       ⋮
                     </ActionIcon>
@@ -83,7 +90,7 @@ const ChannelList = ({ channels, currentChannel }) => {
                         })
                       }
                     >
-                      Удалить
+                      {t('common.delete')}
                     </Menu.Item>
 
                     <Menu.Item
@@ -94,7 +101,7 @@ const ChannelList = ({ channels, currentChannel }) => {
                         })
                       }
                     >
-                      Переименовать
+                      {t('common.rename')}
                     </Menu.Item>
                   </Menu.Dropdown>
                 </Menu>

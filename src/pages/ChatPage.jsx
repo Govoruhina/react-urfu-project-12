@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import {
   Alert,
   Box,
@@ -28,6 +29,7 @@ import ChannelList from '../components/ChannelList.jsx'
 import ChannelModal from '../components/ChannelModal.jsx'
 
 const ChatPage = () => {
+  const { t } = useTranslation()
   const queryClient = useQueryClient()
 
   const username = useAuthStore((state) => state.username)
@@ -107,9 +109,11 @@ const ChatPage = () => {
   if (channelsQuery.isError || messagesQuery.isError) {
     return (
       <Center flex={1}>
-        <Alert color="red" title="Ошибка загрузки">
+        <Alert color="red" title={t('chat.loadError')}>
           <Stack>
-            <Text>Не удалось загрузить данные чата</Text>
+            <Text>
+              {t('chat.loadErrorDescription')}
+            </Text>
 
             <Button
               onClick={() => {
@@ -117,7 +121,7 @@ const ChatPage = () => {
                 messagesQuery.refetch()
               }}
             >
-              Повторить
+              {t('common.retry')}
             </Button>
           </Stack>
         </Alert>
@@ -143,11 +147,15 @@ const ChatPage = () => {
         <Flex direction="column" flex={1} miw={0}>
           <Paper withBorder p="md" radius={0} bg="gray.0">
             <Title order={4}>
-              # {currentChannel?.name}
+              {t('channels.channelName', {
+                name: currentChannel?.name ?? '',
+              })}
             </Title>
 
             <Text size="sm" c="dimmed">
-              Сообщений: {currentMessages.length}
+              {t('chat.messagesCount', {
+                count: currentMessages.length,
+              })}
             </Text>
           </Paper>
 
@@ -170,8 +178,7 @@ const ChatPage = () => {
           <Box p="md">
             {sendMessage.isError && (
               <Alert color="red" mb="sm" role="alert">
-                Не удалось отправить сообщение.
-                Попробуйте ещё раз.
+                {t('chat.sendError')}
               </Alert>
             )}
 
@@ -180,8 +187,8 @@ const ChatPage = () => {
                 <TextInput
                   flex={1}
                   miw={0}
-                  aria-label="Новое сообщение"
-                  placeholder="Введите сообщение..."
+                  aria-label={t('chat.message')}
+                  placeholder={t('chat.placeholder')}
                   value={message}
                   onChange={(event) =>
                     setMessage(event.currentTarget.value)
@@ -194,7 +201,7 @@ const ChatPage = () => {
                   loading={sendMessage.isPending}
                   disabled={!message.trim() || !currentChannel}
                 >
-                  Отправить
+                  {t('common.submit')}
                 </Button>
               </Group>
             </form>

@@ -8,6 +8,7 @@ import {
   TextInput,
 } from '@mantine/core'
 import { useForm, hasLength } from '@mantine/form'
+import { useTranslation } from 'react-i18next'
 import {
   useMutation,
   useQueryClient,
@@ -17,6 +18,7 @@ import useChatStore from '../stores/chatStore.js'
 import apiRequest from '../api/client.js'
 
 const ChannelModal = ({ channels, modal }) => {
+  const { t } = useTranslation()
   const queryClient = useQueryClient()
 
   const closeModal = useChatStore(
@@ -33,9 +35,9 @@ const ChannelModal = ({ channels, modal }) => {
   const isRemove = modal.type === 'remove'
 
   const titles = {
-    add: 'Добавить канал',
-    rename: 'Переименовать канал',
-    remove: 'Удалить канал',
+    add: 'channels.add',
+    rename: 'channels.rename',
+    remove: 'channels.remove',
   }
 
   const form = useForm({
@@ -49,7 +51,7 @@ const ChannelModal = ({ channels, modal }) => {
 
         const lengthError = hasLength(
           { min: 3, max: 20 },
-          'От 3 до 20 символов',
+          t('validation.length'),
         )(name)
 
         if (lengthError) {
@@ -62,7 +64,9 @@ const ChannelModal = ({ channels, modal }) => {
             item.id !== channel?.id,
         )
 
-        return exists ? 'Должно быть уникальным' : null
+        return exists
+          ? t('validation.unique')
+          : null
       },
     },
   })
@@ -127,11 +131,14 @@ const ChannelModal = ({ channels, modal }) => {
     <Modal
       opened
       onClose={handleClose}
-      title={titles[modal.type]}
+      title={t(titles[modal.type])}
       centered
       closeOnEscape={!mutation.isPending}
       closeOnClickOutside={!mutation.isPending}
       withCloseButton={!mutation.isPending}
+      closeButtonProps={{
+        'aria-label': t('common.cancel'),
+      }}
     >
       <form
         onSubmit={
@@ -152,10 +159,12 @@ const ChannelModal = ({ channels, modal }) => {
       >
         <Stack>
           {isRemove ? (
-            <Text>Уверены?</Text>
+            <Text>
+              {t('channels.confirmRemove')}
+            </Text>
           ) : (
             <TextInput
-              label="Имя канала"
+              label={t('channels.name')}
               data-autofocus
               disabled={mutation.isPending}
               {...form.getInputProps('name')}
@@ -164,18 +173,18 @@ const ChannelModal = ({ channels, modal }) => {
 
           {mutation.isError && (
             <Alert color="red" role="alert">
-              Не удалось выполнить операцию.
-              Попробуйте ещё раз.
+              {t('channels.error')}
             </Alert>
           )}
 
           <Group justify="flex-end">
             <Button
+              type="button"
               variant="default"
               onClick={handleClose}
               disabled={mutation.isPending}
             >
-              Отменить
+              {t('common.cancel')}
             </Button>
 
             <Button
@@ -184,7 +193,7 @@ const ChannelModal = ({ channels, modal }) => {
               loading={mutation.isPending}
               data-autofocus={isRemove || undefined}
             >
-              {isRemove ? 'Удалить' : 'Отправить'}
+              {t(isRemove ? 'common.delete' : 'common.submit')}
             </Button>
           </Group>
         </Stack>

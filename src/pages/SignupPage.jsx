@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import {
   Alert,
   Anchor,
@@ -17,6 +18,7 @@ import { useForm, hasLength, matchesField } from '@mantine/form'
 import useAuthStore from '../stores/authStore.js'
 
 const SignupPage = () => {
+  const { t } = useTranslation()
   const navigate = useNavigate()
   const login = useAuthStore((state) => state.login)
 
@@ -33,15 +35,15 @@ const SignupPage = () => {
     validate: {
       username: hasLength(
         { min: 3, max: 20 },
-        'От 3 до 20 символов',
+        t('validation.length'),
       ),
       password: hasLength(
         { min: 6 },
-        'Не менее 6 символов',
+        t('validation.passwordLength'),
       ),
       confirmPassword: matchesField(
         'password',
-        'Пароли должны совпадать',
+        t('validation.passwordMatch'),
       ),
     },
   })
@@ -65,13 +67,13 @@ const SignupPage = () => {
       if (response.status === 409) {
         form.setFieldError(
           'username',
-          'Такой пользователь уже существует',
+          t('signup.userExists'),
         )
         return
       }
 
       if (!response.ok) {
-        setError('Не удалось зарегистрироваться')
+        setError('signup.error')
         return
       }
 
@@ -80,7 +82,7 @@ const SignupPage = () => {
       login(data.token, data.username ?? values.username)
       navigate('/', { replace: true })
     } catch {
-      setError('Ошибка соединения с сервером')
+      setError('errors.network')
     } finally {
       setLoading(false)
     }
@@ -97,22 +99,22 @@ const SignupPage = () => {
         maw={420}
       >
         <Title order={1} ta="center" mb="xl">
-          Регистрация
+          {t('signup.title')}
         </Title>
 
         <form onSubmit={form.onSubmit(handleSubmit)}>
           <Stack>
             <TextInput
-              label="Имя пользователя"
+              label={t('signup.username')}
               autoComplete="username"
               required
-              data-autofocus
+              autoFocus
               disabled={loading}
               {...form.getInputProps('username')}
             />
 
             <PasswordInput
-              label="Пароль"
+              label={t('signup.password')}
               autoComplete="new-password"
               required
               disabled={loading}
@@ -120,7 +122,7 @@ const SignupPage = () => {
             />
 
             <PasswordInput
-              label="Подтвердите пароль"
+              label={t('signup.confirmPassword')}
               autoComplete="new-password"
               required
               disabled={loading}
@@ -129,18 +131,18 @@ const SignupPage = () => {
 
             {error && (
               <Alert color="red" role="alert">
-                {error}
+                {t(error)}
               </Alert>
             )}
 
             <Button type="submit" fullWidth loading={loading}>
-              Зарегистрироваться
+              {t('signup.submit')}
             </Button>
 
             <Text size="sm" ta="center">
-              Уже есть аккаунт?{' '}
+              {t('signup.hasAccount')}{' '}
               <Anchor component={Link} to="/login">
-                Войти
+                {t('signup.login')}
               </Anchor>
             </Text>
           </Stack>

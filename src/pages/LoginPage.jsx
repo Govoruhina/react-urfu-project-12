@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import {
   Alert,
   Anchor,
@@ -16,6 +17,7 @@ import { useForm } from '@mantine/form'
 import useAuthStore from '../stores/authStore.js'
 
 const LoginPage = () => {
+  const { t } = useTranslation()
   const navigate = useNavigate()
   const login = useAuthStore((state) => state.login)
 
@@ -43,12 +45,12 @@ const LoginPage = () => {
       })
 
       if (response.status === 401) {
-        setError('Неверные имя пользователя или пароль')
+        setError('login.invalidCredentials')
         return
       }
 
       if (!response.ok) {
-        setError('Не удалось выполнить вход')
+        setError('login.error')
         return
       }
 
@@ -57,7 +59,7 @@ const LoginPage = () => {
       login(data.token, data.username ?? values.username)
       navigate('/', { replace: true })
     } catch {
-      setError('Ошибка соединения с сервером')
+      setError('errors.network')
     } finally {
       setLoading(false)
     }
@@ -74,14 +76,14 @@ const LoginPage = () => {
         maw={420}
       >
         <Title order={1} ta="center" mb="xl">
-          Войти
+          {t('login.title')}
         </Title>
 
         <form onSubmit={form.onSubmit(handleSubmit)}>
           <Stack>
             <TextInput
-              label="Ваш ник"
-              placeholder="Введите имя пользователя"
+              label={t('login.username')}
+              placeholder={t('login.usernamePlaceholder')}
               autoComplete="username"
               autoFocus
               required
@@ -90,8 +92,8 @@ const LoginPage = () => {
             />
 
             <PasswordInput
-              label="Пароль"
-              placeholder="Введите пароль"
+              label={t('login.password')}
+              placeholder={t('login.passwordPlaceholder')}
               autoComplete="current-password"
               required
               disabled={loading}
@@ -100,22 +102,18 @@ const LoginPage = () => {
 
             {error && (
               <Alert color="red" role="alert">
-                {error}
+                {t(error)}
               </Alert>
             )}
 
-            <Button
-              type="submit"
-              fullWidth
-              loading={loading}
-            >
-              Войти
+            <Button type="submit" fullWidth loading={loading}>
+              {t('login.submit')}
             </Button>
 
             <Text size="sm" ta="center">
-              Нет аккаунта?{' '}
+              {t('login.noAccount')}{' '}
               <Anchor component={Link} to="/signup">
-                Регистрация
+                {t('login.signup')}
               </Anchor>
             </Text>
           </Stack>

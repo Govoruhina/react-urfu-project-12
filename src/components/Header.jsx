@@ -1,4 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { Anchor, Button, Group, Paper } from '@mantine/core'
 import { useQueryClient } from '@tanstack/react-query'
 
@@ -6,6 +7,7 @@ import useAuthStore from '../stores/authStore.js'
 import useChatStore from '../stores/chatStore.js'
 
 const Header = () => {
+  const { t } = useTranslation()
   const navigate = useNavigate()
   const queryClient = useQueryClient()
 
@@ -35,12 +37,12 @@ const Header = () => {
           c="dark"
           underline="never"
         >
-          Hexlet Chat
+          {t('common.appName')}
         </Anchor>
 
         {token && (
           <Button onClick={handleLogout}>
-            Выйти
+            {t('common.logout')}
           </Button>
         )}
       </Group>
