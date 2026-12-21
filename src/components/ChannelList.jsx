@@ -65,8 +65,7 @@ const ChannelList = ({ channels, currentChannel }) => {
                     setCurrentChannelId(channel.id)
                 }
               >
-                <Text truncate size="sm">
-                    <span aria-hidden="true"># </span>
+                <Text truncate size="sm" aria-hidden="true">
                     {channel.name}
                 </Text>
               </Button>
