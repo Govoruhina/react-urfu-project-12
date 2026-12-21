@@ -9,6 +9,18 @@ import App from './App.jsx'
 const init = async (socket) => {
   const queryClient = new QueryClient()
 
+  socket.on('newMessage', () => {
+    queryClient.invalidateQueries({
+      queryKey: ['messages'],
+    })
+  })
+
+  socket.on('connect', () => {
+    queryClient.invalidateQueries({
+      queryKey: ['messages'],
+    })
+  })
+
   return (
     <QueryClientProvider client={queryClient}>
       <MantineProvider>
