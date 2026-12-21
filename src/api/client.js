@@ -6,8 +6,10 @@ const apiRequest = async (path, options = {}) => {
   const response = await fetch(`/api/v1${path}`, {
     ...options,
     headers: {
-      'Content-Type': 'application/json',
       Authorization: `Bearer ${token}`,
+      ...(options.body
+        ? { 'Content-Type': 'application/json' }
+        : {}),
       ...options.headers,
     },
   })

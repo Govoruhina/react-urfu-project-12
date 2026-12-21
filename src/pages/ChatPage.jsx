@@ -24,6 +24,9 @@ import useAuthStore from '../stores/authStore.js'
 import useChatStore from '../stores/chatStore.js'
 import apiRequest from '../api/client.js'
 
+import ChannelList from '../components/ChannelList.jsx'
+import ChannelModal from '../components/ChannelModal.jsx'
+
 const ChatPage = () => {
   const queryClient = useQueryClient()
 
@@ -33,9 +36,7 @@ const ChatPage = () => {
     (state) => state.currentChannelId,
   )
 
-  const setCurrentChannelId = useChatStore(
-    (state) => state.setCurrentChannelId,
-  )
+  const modal = useChatStore((state) => state.modal)
 
   const [message, setMessage] = useState('')
 
@@ -133,28 +134,10 @@ const ChatPage = () => {
           p="md"
           flex="0 0 240px"
         >
-          <Title order={4} mb="md">
-            Каналы
-          </Title>
-
-          <Stack gap="xs">
-            {channels.map((channel) => (
-              <Button
-                key={channel.id}
-                variant={
-                  channel.id === currentChannel?.id
-                    ? 'filled'
-                    : 'subtle'
-                }
-                color="gray"
-                justify="flex-start"
-                fullWidth
-                onClick={() => setCurrentChannelId(channel.id)}
-              >
-                # {channel.name}
-              </Button>
-            ))}
-          </Stack>
+          <ChannelList
+            channels={channels}
+            currentChannel={currentChannel}
+          />
         </Box>
 
         <Flex direction="column" flex={1} miw={0}>
@@ -171,7 +154,10 @@ const ChatPage = () => {
           <ScrollArea flex={1} mih={0} p="md">
             <Stack gap="xs">
               {currentMessages.map((item) => (
-                <Text key={item.id}>
+                <Text
+                  key={item.id}
+                  style={{ overflowWrap: 'anywhere' }}
+                >
                   <Text span fw={700}>
                     {item.username}:
                   </Text>{' '}
@@ -193,6 +179,7 @@ const ChatPage = () => {
               <Group gap="xs" align="center">
                 <TextInput
                   flex={1}
+                  miw={0}
                   aria-label="Новое сообщение"
                   placeholder="Введите сообщение..."
                   value={message}
@@ -214,6 +201,14 @@ const ChatPage = () => {
           </Box>
         </Flex>
       </Flex>
+
+      {modal && (
+        <ChannelModal
+          key={`${modal.type}-${modal.channel?.id ?? 'new'}`}
+          channels={channels}
+          modal={modal}
+        />
+      )}
     </Flex>
   )
 }
