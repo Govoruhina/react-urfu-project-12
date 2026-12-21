@@ -25,11 +25,19 @@ const LoginPage = () => {
   const [loading, setLoading] = useState(false)
 
   const form = useForm({
-    initialValues: {
-      username: '',
-      password: '',
-    },
-  })
+  initialValues: {
+    username: '',
+    password: '',
+  },
+  validate: {
+    username: (value) => (
+      value.trim() ? null : 'Обязательное поле'
+    ),
+    password: (value) => (
+      value ? null : 'Обязательное поле'
+    ),
+  },
+})
 
   const handleSubmit = async (values) => {
     setError('')
@@ -86,7 +94,6 @@ const LoginPage = () => {
               placeholder={t('login.usernamePlaceholder')}
               autoComplete="username"
               autoFocus
-              required
               disabled={loading}
               {...form.getInputProps('username')}
             />
@@ -95,7 +102,6 @@ const LoginPage = () => {
               label={t('login.password')}
               placeholder={t('login.passwordPlaceholder')}
               autoComplete="current-password"
-              required
               disabled={loading}
               {...form.getInputProps('password')}
             />

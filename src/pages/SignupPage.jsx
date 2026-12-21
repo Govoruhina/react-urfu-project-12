@@ -107,7 +107,6 @@ const SignupPage = () => {
             <TextInput
               label={t('signup.username')}
               autoComplete="username"
-              required
               autoFocus
               disabled={loading}
               {...form.getInputProps('username')}
@@ -116,7 +115,6 @@ const SignupPage = () => {
             <PasswordInput
               label={t('signup.password')}
               autoComplete="new-password"
-              required
               disabled={loading}
               {...form.getInputProps('password')}
             />
@@ -124,7 +122,6 @@ const SignupPage = () => {
             <PasswordInput
               label={t('signup.confirmPassword')}
               autoComplete="new-password"
-              required
               disabled={loading}
               {...form.getInputProps('confirmPassword')}
             />
