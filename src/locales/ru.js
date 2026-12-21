@@ -73,6 +73,17 @@ export default {
       title: 'Страница не найдена',
       description: 'Но вы можете перейти на главную страницу',
       home: 'На главную',
-    }
-  }
+    },
+
+    notifications: {
+      channelCreated: 'Канал создан',
+      channelRenamed: 'Канал переименован',
+      channelRemoved: 'Канал удалён',
+      loadError: 'Не удалось загрузить данные',
+      networkError: 'Ошибка соединения',
+      offline: 'Отсутствует подключение к интернету',
+      operationError: 'Не удалось выполнить операцию',
+      close: 'Закрыть уведомление',
+    },
+  },
 }

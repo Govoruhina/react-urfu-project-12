@@ -1,8 +1,16 @@
 import '@mantine/core/styles.css'
+import '@mantine/notifications/styles.css'
+
 import { MantineProvider } from '@mantine/core'
+import {
+  Notifications,
+  notifications,
+} from '@mantine/notifications'
 import {
   QueryClient,
   QueryClientProvider,
+  QueryCache,
+  MutationCache,
 } from '@tanstack/react-query'
 import { createInstance } from 'i18next'
 import {
@@ -28,7 +36,32 @@ const init = async (socket) => {
     },
   })
 
-  const queryClient = new QueryClient()
+  const showError = (key) => {
+    notifications.show({
+      id: key,
+      message: i18n.t(key),
+      color: 'red',
+      autoClose: 5000,
+    })
+  }
+
+  const queryClient = new QueryClient({
+    queryCache: new QueryCache({
+      onError: () => {
+        showError('notifications.loadError')
+      },
+    }),
+
+    mutationCache: new MutationCache({
+      onError: (error) => {
+        if (error instanceof TypeError) {
+          showError('notifications.networkError')
+        } else {
+          showError('notifications.operationError')
+        }
+      },
+    }),
+  })
 
   const updateChannels = () => {
     queryClient.invalidateQueries({
@@ -66,6 +99,11 @@ const init = async (socket) => {
     <I18nextProvider i18n={i18n}>
       <QueryClientProvider client={queryClient}>
         <MantineProvider>
+          <Notifications
+            position="top-right"
+            limit={3}
+          />
+
           <App socket={socket} />
         </MantineProvider>
       </QueryClientProvider>

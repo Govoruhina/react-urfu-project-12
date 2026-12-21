@@ -12,10 +12,13 @@ import NotFoundPage from './pages/NotFoundPage.jsx'
 
 import PrivateRoute from './components/PrivateRoute.jsx'
 import Header from './components/Header.jsx'
+import NetworkStatus from './components/NetworkStatus.jsx'
 
 const App = () => {
   return (
     <BrowserRouter>
+      <NetworkStatus />
+
       <Flex direction="column" h="100vh">
         <Header />
 

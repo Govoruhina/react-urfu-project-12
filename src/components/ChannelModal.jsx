@@ -9,6 +9,7 @@ import {
 } from '@mantine/core'
 import { useForm, hasLength } from '@mantine/form'
 import { useTranslation } from 'react-i18next'
+import { notifications } from '@mantine/notifications'
 import {
   useMutation,
   useQueryClient,
@@ -38,6 +39,12 @@ const ChannelModal = ({ channels, modal }) => {
     add: 'channels.add',
     rename: 'channels.rename',
     remove: 'channels.remove',
+  }
+
+  const successMessages = {
+    add: 'notifications.channelCreated',
+    rename: 'notifications.channelRenamed',
+    remove: 'notifications.channelRemoved',
   }
 
   const form = useForm({
@@ -116,6 +123,12 @@ const ChannelModal = ({ channels, modal }) => {
           queryKey: ['messages'],
         })
       }
+
+      notifications.show({
+        message: t(successMessages[modal.type]),
+        color: 'green',
+        autoClose: 3000,
+      })
 
       closeModal()
     },
